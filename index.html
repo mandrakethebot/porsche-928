@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Porsche 928 - The Last Front-Engine GT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=1920') center/cover;
+            opacity: 0.15;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+        
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            letter-spacing: -2px;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #c0c0c0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero .tagline {
+            font-size: 1.5rem;
+            color: #b8860b;
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+        
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            fill: #666;
+        }
+        
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #fff;
+        }
+        
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .spec-card {
+            background: linear-gradient(145deg, #1a1a1a, #111);
+            border: 1px solid #222;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        
+        .spec-card:hover {
+            transform: translateY(-5px);
+            border-color: #b8860b;
+        }
+        
+        .spec-card .value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #b8860b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .spec-card .label {
+            color: #888;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .history {
+            background: #111;
+            border-radius: 16px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .history p {
+            color: #bbb;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .timeline {
+            border-left: 2px solid #333;
+            padding-left: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.5rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: #b8860b;
+            border-radius: 50%;
+        }
+        
+        .timeline-item .year {
+            font-weight: 700;
+            color: #b8860b;
+            font-size: 1.2rem;
+        }
+        
+        .timeline-item .event {
+            color: #888;
+        }
+        
+        /* Auction Prices Section */
+        .prices-section {
+            background: linear-gradient(180deg, #0a0a0a 0%, #111 100%);
+        }
+        
+        .price-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .price-stat {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid #222;
+        }
+        
+        .price-stat .amount {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #4ade80;
+        }
+        
+        .price-stat .desc {
+            color: #666;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+        
+        .auction-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #111;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .auction-table th {
+            background: #1a1a1a;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #888;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+        
+        .auction-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #222;
+        }
+        
+        .auction-table tr:hover {
+            background: #1a1a1a;
+        }
+        
+        .auction-table .model {
+            font-weight: 600;
+            color: #fff;
+        }
+        
+        .auction-table .price {
+            color: #4ade80;
+            font-weight: 600;
+        }
+        
+        .auction-table .date {
+            color: #666;
+        }
+        
+        .auction-table .source {
+            color: #b8860b;
+            font-size: 0.85rem;
+        }
+        
+        .live-badge {
+            display: inline-block;
+            background: #ef4444;
+            color: #fff;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .model-card {
+            background: #111;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #222;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        
+        .model-card:hover {
+            transform: translateY(-5px);
+            border-color: #b8860b;
+        }
+        
+        .model-card-content {
+            padding: 1.5rem;
+        }
+        
+        .model-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .model-card .years {
+            color: #b8860b;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .model-card .specs {
+            display: flex;
+            gap: 1rem;
+            color: #666;
+            font-size: 0.85rem;
+        }
+        
+        footer {
+            background: #111;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+        
+        footer p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        footer .update-time {
+            color: #444;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .auction-table {
+                font-size: 0.85rem;
+            }
+            
+            .auction-table th, .auction-table td {
+                padding: 0.75rem 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Porsche 928</h1>
+            <p class="tagline">The Last Front-Engine GT (1977-1995)</p>
+            <p>Born to replace the 911, the 928 became a legend in its own right. A revolutionary grand tourer with a V8 heart, advanced technology, and timeless design.</p>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </div>
+    </div>
+    
+    <section>
+        <h2>At a Glance</h2>
+        <div class="specs-grid">
+            <div class="spec-card">
+                <div class="value">4.5-5.4L</div>
+                <div class="label">V8 Engine</div>
+            </div>
+            <div class="spec-card">
+                <div class="value">219-350</div>
+                <div class="label">Horsepower</div>
+            </div>
+            <div class="spec-card">
+                <div class="value">0-60</div>
+                <div class="label">5.0-6.8 sec</div>
+            </div>
+            <div class="spec-card">
+                <div class="value">61,056</div>
+                <div class="label">Total Produced</div>
+            </div>
+        </div>
+        
+        <div class="history">
+            <h2>The Story</h2>
+            <p>In the early 1970s, Porsche believed the air-cooled 911 had reached its developmental limits. The 928 was designed as its successor—a sophisticated, water-cooled grand tourer that would carry Porsche into the future.</p>
+            <p>What emerged was automotive art: a sleek, aerodynamic body with integrated bumpers, pop-up headlights, and the famous "Weissach axle" rear suspension. The 928 won the 1978 European Car of the Year—the first sports car to ever receive the honor.</p>
+            <p>Though it never replaced the 911, the 928 carved out its own devoted following as one of the greatest GT cars ever made.</p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="year">1977</div>
+                    <div class="event">928 debuts at Geneva with 4.5L V8 (219 hp)</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">1978</div>
+                    <div class="event">Wins European Car of the Year</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">1983</div>
+                    <div class="event">928 S introduced with 4.7L V8 (288 hp)</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">1987</div>
+                    <div class="event">928 S4 arrives with 5.0L V8 (316 hp)</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">1992</div>
+                    <div class="event">928 GTS—the ultimate evolution (5.4L, 350 hp)</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">1995</div>
+                    <div class="event">Production ends after 61,056 units</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="prices-section">
+        <h2>Recent Auction Prices</h2>
+        <p style="color: #888; margin-bottom: 2rem;">Live market data from Bring a Trailer — Updated February 2026</p>
+        
+        <div class="price-summary">
+            <div class="price-stat">
+                <div class="amount">$8,700</div>
+                <div class="desc">Recent Low (Project)</div>
+            </div>
+            <div class="price-stat">
+                <div class="amount">$38,500</div>
+                <div class="desc">Average Sale</div>
+            </div>
+            <div class="price-stat">
+                <div class="amount">$107,928</div>
+                <div class="desc">Recent High (GT)</div>
+            </div>
+            <div class="price-stat">
+                <div class="amount">933</div>
+                <div class="desc">BaT Auctions</div>
+            </div>
+        </div>
+        
+        <table class="auction-table">
+            <thead>
+                <tr>
+                    <th>Model</th>
+                    <th>Price</th>
+                    <th>Date</th>
+                    <th>Source</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="model">1979 Porsche 928 5-Speed <span class="live-badge">LIVE</span></td>
+                    <td class="price">$10,928</td>
+                    <td class="date">Ends Feb 7</td>
+                    <td class="source">Bring a Trailer</td>
+                </tr>
+                <tr>
+                    <td class="model">1986 Porsche 928S 5-Speed <span class="live-badge">LIVE</span></td>
+                    <td class="price">$35,000</td>
+                    <td class="date">Ends Feb 8</td>
+                    <td class="source">Bring a Trailer</td>
+                </tr>
+                <tr>
+                    <td class="model">1991 Porsche 928 GT 5-Speed (43k mi)</td>
+                    <td class="price">$53,500</td>
+                    <td class="date">Feb 6, 2026</td>
+                    <td class="source">Bring a Trailer</td>
+                </tr>
+                <tr>
+                    <td class="model">1988 Porsche 928 S4 (28yr family owned)</td>
+                    <td class="price">$38,500</td>
+                    <td class="date">Jan 27, 2026</td>
+                    <td class="source">Bring a Trailer</td>
+                </tr>
+                <tr>
+                    <td class="model">1985 Porsche 928S (single family)</td>
+                    <td class="price">$19,928</td>
+                    <td class="date">Jan 26, 2026</td>
+                    <td class="source">Bring a Trailer</td>
+                </tr>
+                <tr>
+                    <td class="model">1991 Porsche 928 GT 5-Speed</td>
+                    <td class="price">$107,928</td>
+                    <td class="date">Jan 23, 2026</td>
+                    <td class="source">Bring a Trailer</td>
+                </tr>
+                <tr>
+                    <td class="model">1987 Porsche 928 S4 (46k mi)</td>
+                    <td class="price">$35,250</td>
+                    <td class="date">Jan 18, 2026</td>
+                    <td class="source">Bring a Trailer</td>
+                </tr>
+                <tr>
+                    <td class="model">1987 Porsche 928 S4 5-Speed (31k mi)</td>
+                    <td class="price">$62,500</td>
+                    <td class="date">Jan 16, 2026</td>
+                    <td class="source">Bring a Trailer</td>
+                </tr>
+                <tr>
+                    <td class="model">1985 Porsche 928S (39yr owned)</td>
+                    <td class="price">$8,700</td>
+                    <td class="date">Jan 14, 2026</td>
+                    <td class="source">Bring a Trailer</td>
+                </tr>
+                <tr>
+                    <td class="model">1985 Porsche 928S 5-Speed</td>
+                    <td class="price">$42,161</td>
+                    <td class="date">Jan 9, 2026</td>
+                    <td class="source">Bring a Trailer</td>
+                </tr>
+                <tr>
+                    <td class="model">1987 Porsche 928 S4</td>
+                    <td class="price">$32,500</td>
+                    <td class="date">Jan 3, 2026</td>
+                    <td class="source">Bring a Trailer</td>
+                </tr>
+                <tr>
+                    <td class="model">1986.5 Porsche 928S</td>
+                    <td class="price">$27,000</td>
+                    <td class="date">Dec 23, 2025</td>
+                    <td class="source">Bring a Trailer</td>
+                </tr>
+                <tr>
+                    <td class="model">1979 Porsche 928 Euro (18k mi)</td>
+                    <td class="price">$82,500</td>
+                    <td class="date">Dec 3, 2025</td>
+                    <td class="source">Bring a Trailer</td>
+                </tr>
+                <tr>
+                    <td class="model">1989 Porsche 928 S4</td>
+                    <td class="price">$25,750</td>
+                    <td class="date">Nov 28, 2025</td>
+                    <td class="source">Bring a Trailer</td>
+                </tr>
+                <tr>
+                    <td class="model">1993 Porsche 928 GTS</td>
+                    <td class="price">$28,282</td>
+                    <td class="date">Nov 26, 2025</td>
+                    <td class="source">Bring a Trailer</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+    
+    <section>
+        <h2>Model Variants</h2>
+        <div class="models-grid">
+            <div class="model-card">
+                <div class="model-card-content">
+                    <h3>928</h3>
+                    <div class="years">1977–1982</div>
+                    <div class="specs">
+                        <span>4.5L V8</span>
+                        <span>219-240 hp</span>
+                        <span>0-60: 6.8s</span>
+                    </div>
+                </div>
+            </div>
+            <div class="model-card">
+                <div class="model-card-content">
+                    <h3>928 S</h3>
+                    <div class="years">1983–1986</div>
+                    <div class="specs">
+                        <span>4.7L V8</span>
+                        <span>288 hp</span>
+                        <span>0-60: 6.2s</span>
+                    </div>
+                </div>
+            </div>
+            <div class="model-card">
+                <div class="model-card-content">
+                    <h3>928 S4</h3>
+                    <div class="years">1987–1991</div>
+                    <div class="specs">
+                        <span>5.0L V8</span>
+                        <span>316 hp</span>
+                        <span>0-60: 5.7s</span>
+                    </div>
+                </div>
+            </div>
+            <div class="model-card">
+                <div class="model-card-content">
+                    <h3>928 GT</h3>
+                    <div class="years">1989–1991</div>
+                    <div class="specs">
+                        <span>5.0L V8</span>
+                        <span>326 hp</span>
+                        <span>Manual only</span>
+                    </div>
+                </div>
+            </div>
+            <div class="model-card">
+                <div class="model-card-content">
+                    <h3>928 GTS</h3>
+                    <div class="years">1992–1995</div>
+                    <div class="specs">
+                        <span>5.4L V8</span>
+                        <span>350 hp</span>
+                        <span>0-60: 5.0s</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <p>Built with 🖤 for Porsche enthusiasts</p>
+        <p class="update-time">Auction data updated: February 6, 2026</p>
+    </footer>
+</body>
+</html>
